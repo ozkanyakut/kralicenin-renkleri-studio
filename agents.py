@@ -221,9 +221,9 @@ class KraliceAgentOrchestrator:
         key_secret: str = "",
         include_mulayim: bool = True
     ) -> Dict[str, Any]:
-        dish = (dish_name or "Zeytinyağlı Çanak Enginar & Ayıklama Sırrı").strip()
-        ing_text = (ingredients or "Ana malzemeler, zeytinyağı, limon, kaya tuzu, taze otlar").strip()
-        secret_text = (key_secret or "Kararmaması ve dağılmaması için pH/sıcaklık dengesi").strip()
+        dish = (dish_name or "Kousa b'Laban — Lübnan Usulü Yoğurtlu Kabak Dolması").strip()
+        ing_text = (ingredients or "1 kg 250 gr dolmalık kabak, 400-450 gr az yağlı dana kıyma, 1 çay bardağı çam fıstığı, 1 yemek kaşığı tereyağı, kaya tuzu, sarımsaklı sıcak yoğurt sosu").strip()
+        secret_text = (key_secret or "Kabakları oyarken ve kızartırken çatlamasını engellemek için kaya tuzuna bandırıp bekletmek ve kendi 1 cm kapaklarıyla kapatmak").strip()
 
         sys_prompt = (
             "Sen 'Kraliçenin Renkleri' YouTube kanalının Tarif & Shorts Senaryo Ajanısın. "
@@ -339,10 +339,14 @@ class KraliceAgentOrchestrator:
         self,
         dish_name: str,
         video_type: str = "Uzun Video",
-        current_title: str = ""
+        current_title: str = "",
+        ingredients: str = "",
+        key_secret: str = ""
     ) -> Dict[str, Any]:
-        dish = (dish_name or "Kararmayan Zeytinyağlı Enginar & Ayıklama").strip()
+        dish = (dish_name or "Kousa b'Laban — Lübnan Usulü Yoğurtlu Kabak Dolması").strip()
         vtype = (video_type or "Uzun Video").strip()
+        ing_items = [i.strip() for i in (ingredients or "1 kg 250 gr dolmalık sakız kabağı, 400-450 gr az yağlı dana kıyma, 1 çay bardağı çam fıstığı (veya ceviz/badem), 1 yemek kaşığı tereyağı, Çatlamayı önlemek için kaya tuzu, Sarımsaklı sıcak yoğurt sosu").split(",") if i.strip()]
+        secret_note = (key_secret or "Kabakların oyarken ve kızartırken çatlamaması için tuza bandırma tekniği").strip()
 
         sys_prompt = (
             "Sen 'Kraliçenin Renkleri' (@kraliceninrenkleri) YouTube kanalının SEO & Algoritma Ajanısın. "
@@ -389,25 +393,22 @@ class KraliceAgentOrchestrator:
             "07:45 Servis, Doku Testi ve Saklama Önerisi"
         ]
 
+        ing_bullets = "\n".join(f"• {item}" for item in ing_items)
         seo_desc = (
-            f"{dish} nasıl yapılır, en önemli püf noktaları nelerdir? Kraliçenin Renkleri mutfağında bugün bir Gastrobiyolog "
-            f"gözüyle tam ölçülü, garantili {dish} tarifini ve hazırlık aşamalarını paylaşıyorum.\n\n"
+            f"{dish} nasıl yapılır, orijinal püf noktaları nelerdir? Kraliçenin Renkleri mutfağında bugün bir Gastrobiyolog "
+            f"gözüyle tam ölçülü, garantili {dish} tarifini ve ({secret_note}) sırrını paylaşıyorum.\n\n"
             f"🔔 Kanalımıza ÜCRETSİZ Abone Olup Bildirim Ziline Basmayı Unutmayın:\n"
             f"👉 https://www.youtube.com/@kraliceninrenkleri?sub_confirmation=1\n\n"
             f"📸 Instagram'da Bizi Takip Edin:\n"
             f"👉 https://www.instagram.com/kraliceninrenkleri\n\n"
             f"📋 {dish.upper()} İÇİN MALZEMELER:\n"
-            f"• Ana malzeme (tam ölçüsü videoda detaylı gösterilmiştir)\n"
-            f"• Sızma zeytinyağı\n"
-            f"• Taze sıkılmış limon suyu / kaya tuzu\n\n"
+            f"{ing_bullets}\n\n"
+            f"🔬 GASTROBİYOLOG PÜF NOKTASI:\n"
+            f"• {secret_note}\n\n"
             f"⏱️ VİDEO BÖLÜMLERİ (CHAPTERS):\n" +
             "\n".join(chapters) +
-            "\n\n📌 KANALIMIZIN EN ÇOK İZLENEN REHBERLERİ:\n"
-            "• Büyük Dolmalık Enginar Nasıl Ayıklanır (90.000+ İzlenme)\n"
-            "• Küçük Dolmalık Enginar Kışlık Hazırlık (36.000+ İzlenme)\n"
-            "• Tosya Sarıkılçık Pirinci ile Tane Tane Pilav (21.000+ İzlenme)\n"
-            "• İç Pilavlı Ciğer Sarma / Gömlek Sarma (20.000+ İzlenme)\n\n"
-            f"#kraliceninrenkleri #{re.sub(r'[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ]', '', dish).lower()} #yemektarifleri #gastrobiyolog #mutfaksırları"
+            "\n\n"
+            f"#kraliceninrenkleri #{re.sub(r'[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ]', '', dish.split('—')[0]).lower()} #yemektarifleri #gastrobiyolog #mutfaksırları"
         )
 
         tags = [

@@ -159,8 +159,8 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="fillQuickExample('Kararmayan Zeytinyağlı Enginar & Ayıklama Sırrı', '6 adet çanak enginar, 1 su bardağı zeytinyağı, limon, bezelye, havuç, patates, 1 kaşık un', 'Limonlu ve unlu suda polifenol oksidaz enzimini durdurarak kararmayı %100 önleme', 'ASLA KARARMIYOR!')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">
-              🌿 Örnek: Kararmayan Enginar
+            <button onclick="fillQuickExample('Kousa b\'Laban — Lübnan Usulü Yoğurtlu Kabak Dolması (Şıhıl Mahşi)', '1 kg 250 gr dolmalık kabak, 400-450 gr az yağlı dana kıyma, 1 çay bardağı çam fıstığı, 1 yemek kaşığı tereyağı, kaya tuzu, sarımsaklı sıcak yoğurt sosu', 'Kabakları oyarken ve kızartırken çatlamasını önlemek için kaya tuzuna bandırıp bekletmek ve kendi 1 cm kapaklarıyla kapatmak', 'ASLA ÇATLAMIYOR!')" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold">
+              🥒 Aktif Yüklenen Çekim: Kousa b'Laban (Yoğurtlu Kabak)
             </button>
             <button onclick="fillQuickExample('Lokum Gibi Arnavut Ciğeri & Zar Soyma Tekniği', '500 gr dana/kuzu ciğer, un, karbonat, kimyon, kırmızı soğan, sumak', 'Ciğeri yıkamadan zarını tek parça soyma ve 2 dakika kızgın yağda mühürleme', 'PAMUK GİBİ CİĞER!')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">
               🍖 Örnek: Pamuk Gibi Ciğer
@@ -173,16 +173,16 @@
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
           <div class="md:col-span-4">
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">🍲 Yemek veya Mutfak Rehberi Adı</label>
-            <input id="quickDish" type="text" value="Kararmayan Zeytinyağlı Çanak Enginar & Ayıklama Sırrı" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:border-amber-400 focus:outline-none" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">🍲 Yemek veya Mutfak Rehberi Adı (Tüm Ajanları Senkronize Eder)</label>
+            <input id="quickDish" type="text" oninput="syncInputsFromQuick()" value="Kousa b'Laban — Lübnan Usulü Yoğurtlu Kabak Dolması (Şıhıl Mahşi)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:border-amber-400 focus:outline-none" />
           </div>
           <div class="md:col-span-4">
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">🥕 Ana Malzemeler (İsteğe Bağlı)</label>
-            <input id="quickIng" type="text" value="Çanak enginar, sızma zeytinyağı, limon, havuç, bezelye, 1 kaşık un" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:border-amber-400 focus:outline-none" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">🥕 Ana Malzemeler (Videodan Otomatik Algılandı)</label>
+            <input id="quickIng" type="text" oninput="syncInputsFromQuick()" value="1 kg 250 gr dolmalık kabak, 400-450 gr az yağlı dana kıyma, 1 çay bardağı çam fıstığı, 1 yemek kaşığı tereyağı, kaya tuzu, sarımsaklı sıcak yoğurt sosu" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:border-amber-400 focus:outline-none" />
           </div>
           <div class="md:col-span-4">
             <label class="block text-xs font-semibold text-slate-300 mb-1.5">🔬 Gastrobiyolog Püf Noktası / Sırrı</label>
-            <input id="quickSecret" type="text" value="Unlu ve limonlu asidik su emülsiyonu ile kararmayı sıfırlamak" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:border-amber-400 focus:outline-none" />
+            <input id="quickSecret" type="text" oninput="syncInputsFromQuick()" value="Kabakları oyarken ve kızartırken çatlamasını engellemek için kaya tuzuna bandırıp bekletmek ve kendi 1 cm kapaklarıyla kapatmak" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:border-amber-400 focus:outline-none" />
           </div>
         </div>
 
@@ -253,15 +253,15 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Tarif / Video Konusu</label>
-            <input id="scriptDish" type="text" value="Tane Tane Kavurma Pilav & Nişasta Sırrı" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+            <input id="scriptDish" type="text" value="Kousa b'Laban — Lübnan Usulü Yoğurtlu Kabak Dolması (Şıhıl Mahşi)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Malzemeler</label>
-            <input id="scriptIng" type="text" value="2 bardak pirinç, tereyağı, et suyu, kaya tuzu, birkaç damla limon" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+            <input id="scriptIng" type="text" value="1 kg 250 gr dolmalık kabak, 400-450 gr az yağlı dana kıyma, 1 çay bardağı çam fıstığı, 1 yemek kaşığı tereyağı, kaya tuzu, sarımsaklı sıcak yoğurt sosu" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Gastrobiyolog Püf Noktası</label>
-            <input id="scriptSecret" type="text" value="Pirinçteki yüzey nişastasını ılık tuzlu suyla yıkayıp şeffaflaşana kadar kavurma" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+            <input id="scriptSecret" type="text" value="Kabakları oyarken ve kızartırken çatlamasını engellemek için kaya tuzuna bandırıp bekletmek ve kendi 1 cm kapaklarıyla kapatmak" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
           </div>
         </div>
         <button onclick="runScriptAgent()" class="px-5 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-slate-950 font-bold text-sm transition">
@@ -286,7 +286,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
           <div class="md:col-span-2">
             <label class="block text-xs font-semibold text-slate-300 mb-1">Video Konusu / Tarif Adı</label>
-            <input id="seoDish" type="text" value="Büyük ve Küçük Dolmalık Enginar Ayıklama & Zeytinyağlı Enginar" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+            <input id="seoDish" type="text" value="Kousa b'Laban — Lübnan Usulü Yoğurtlu Kabak Dolması (Şıhıl Mahşi)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Format</label>
@@ -335,15 +335,15 @@
           <div class="lg:col-span-5 space-y-4">
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">1. Yemek Adı (Üst Şerit)</label>
-              <input id="thumbDish" type="text" value="ZEYTİNYAĞLI ENGİNAR" oninput="drawThumbnailCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+              <input id="thumbDish" type="text" value="KOUSA B'LABAN (YOĞURTLU KABAK)" oninput="drawThumbnailCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">2. Ana Vurgu Yazısı (Dev Manşet - Maks 3 Kelime)</label>
-              <input id="thumbBadge" type="text" value="ASLA KARARMIYOR!" oninput="drawThumbnailCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+              <input id="thumbBadge" type="text" value="ASLA ÇATLAMIYOR!" oninput="drawThumbnailCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">3. Alt Rozet (Otorite Mühürü)</label>
-              <input id="thumbSub" type="text" value="🔬 GASTROBİYOLOG SIRRI" oninput="drawThumbnailCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+              <input id="thumbSub" type="text" value="LÜBNAN USULÜ TAM ÖLÇÜ" oninput="drawThumbnailCanvas()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
@@ -426,8 +426,8 @@
           <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
             <h3 class="text-sm font-extrabold text-amber-300">📂 Yöntem A: Bilgisayardaki Ham Video Klasör Yolunu Yapıştır</h3>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Yemeğin Adı (Çıktı Dosyaları ve SEO İçin)</label>
-              <input id="videoDishName" type="text" value="Zeytinyağlı Çanak Enginar Tarifi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Yemeğin Adı (Videonun Ses/Görüntüsünden Otomatik Güncellenir & Tüm Ajanları Senkronize Eder)</label>
+              <input id="videoDishName" type="text" oninput="syncInputsFromVideoTab()" value="Kousa b'Laban — Lübnan Usulü Yoğurtlu Kabak Dolması (Şıhıl Mahşi)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">Ham Parçaların Bulunduğu Klasör Yolu</label>
@@ -585,12 +585,80 @@
     }
 
     function fillQuickExample(dish, ing, secret, badge) {
-      document.getElementById('quickDish').value = dish;
-      document.getElementById('quickIng').value = ing;
-      document.getElementById('quickSecret').value = secret;
-      document.getElementById('thumbDish').value = dish.split('&')[0].trim().toUpperCase();
-      document.getElementById('thumbBadge').value = badge;
+      syncAllAgentsToRecipe({
+        dish_name: dish,
+        ingredients: ing,
+        key_secret: secret,
+        badge_text: badge || 'TAM ÖLÇÜ SIRRI!',
+        sub_text: '🔬 GASTROBİYOLOG SIRRI'
+      });
       runFullPackage();
+    }
+
+    function syncInputsFromQuick() {
+      const dish = document.getElementById('quickDish').value;
+      const ing = document.getElementById('quickIng').value;
+      const secret = document.getElementById('quickSecret').value;
+      document.getElementById('scriptDish').value = dish;
+      document.getElementById('scriptIng').value = ing;
+      document.getElementById('scriptSecret').value = secret;
+      document.getElementById('seoDish').value = dish;
+      document.getElementById('videoDishName').value = dish;
+      document.getElementById('thumbDish').value = dish.split('—')[0].split('&')[0].trim().toUpperCase();
+      drawThumbnailCanvas();
+    }
+
+    function syncInputsFromVideoTab() {
+      const dish = document.getElementById('videoDishName').value;
+      document.getElementById('quickDish').value = dish;
+      document.getElementById('scriptDish').value = dish;
+      document.getElementById('seoDish').value = dish;
+      document.getElementById('thumbDish').value = dish.split('—')[0].split('&')[0].trim().toUpperCase();
+      drawThumbnailCanvas();
+    }
+
+    function setThumbnailFromVideoFrame(frameUrl, goToTab = false) {
+      if (!frameUrl) return;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function() {
+        uploadedBgImage = img;
+        drawThumbnailCanvas();
+        if (goToTab) {
+          switchTab('tab-agent4');
+        }
+      };
+      img.src = frameUrl + '?t=' + Date.now();
+    }
+
+    function syncAllAgentsToRecipe(recipe, bestThumbUrl = null) {
+      if (!recipe) return;
+      const dish = recipe.dish_name || "Kousa b'Laban — Lübnan Usulü Yoğurtlu Kabak Dolması";
+      const ing = recipe.ingredients || '';
+      const secret = recipe.key_secret || '';
+      const badge = recipe.badge_text || 'ASLA ÇATLAMIYOR!';
+      const sub = recipe.sub_text || 'LÜBNAN USULÜ TAM ÖLÇÜ';
+
+      document.getElementById('quickDish').value = dish;
+      if (ing) document.getElementById('quickIng').value = ing;
+      if (secret) document.getElementById('quickSecret').value = secret;
+
+      document.getElementById('scriptDish').value = dish;
+      if (ing) document.getElementById('scriptIng').value = ing;
+      if (secret) document.getElementById('scriptSecret').value = secret;
+
+      document.getElementById('seoDish').value = dish;
+      document.getElementById('videoDishName').value = dish;
+
+      document.getElementById('thumbDish').value = dish.split('—')[0].split('&')[0].trim().toUpperCase();
+      document.getElementById('thumbBadge').value = badge;
+      document.getElementById('thumbSub').value = sub;
+
+      if (bestThumbUrl) {
+        setThumbnailFromVideoFrame(bestThumbUrl, false);
+      } else {
+        drawThumbnailCanvas();
+      }
     }
 
     async function loadDashboard() {
@@ -599,6 +667,20 @@
       updateStatusBadge(dashboardData.agent_status);
       renderTopVideos(dashboardData.top_videos);
       renderRescueVideos(dashboardData.rescue_videos);
+
+      // Eğer yüklenmiş gerçek video projesi varsa tüm ajanları o videonun yemeğine ve gerçek yemek karesine bağla!
+      const activeProj = dashboardData.active_video_project;
+      if (activeProj && activeProj.has_existing_project && activeProj.scan) {
+        const sc = activeProj.scan;
+        if (sc.detected_recipe) {
+          syncAllAgentsToRecipe(sc.detected_recipe, sc.best_thumbnail_url);
+        }
+        renderScannedClips(sc, false);
+        if (activeProj.ready_montage) {
+          renderMontageResult(activeProj.ready_montage);
+        }
+      }
+
       await runTrendAgent();
       await runPlannerAgent();
       await runFullPackage();
@@ -1155,7 +1237,7 @@
     // -----------------------------------------------------------------------
     // AJAN 6: OTOMATİK VİDEO MONTAJ, SES TEMİZLEME & SHORTS FABRİKASI
     // -----------------------------------------------------------------------
-    function renderScannedClips(data) {
+    function renderScannedClips(data, autoRunAgents = true) {
       const box = document.getElementById('scannedClipsBox');
       if (!data.ok) {
         box.innerHTML = `<div class="p-4 rounded-xl bg-rose-950/50 border border-rose-500/40 text-xs text-rose-200">⚠️ ${data.error}</div>`;
@@ -1164,8 +1246,20 @@
       if (data.folder) {
         document.getElementById('videoFolderPath').value = data.folder;
       }
+
+      // Yüklenen videodan tespit edilen yemeği tüm 6 ajana otomatik senkronize et!
+      if (data.detected_recipe) {
+        syncAllAgentsToRecipe(data.detected_recipe, data.best_thumbnail_url);
+        if (autoRunAgents) {
+          runFullPackage();
+        }
+      }
+
+      const det = data.detected_recipe || {};
+      const frames = data.preview_frames || [];
+
       box.innerHTML = `
-        <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 space-y-3">
+        <div class="bg-slate-900/90 rounded-2xl p-5 border border-emerald-500/30 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-xs font-extrabold text-emerald-400">✅ Klasör Tarandı: ${data.clip_count} Video Parçası Bulundu</span>
@@ -1173,10 +1267,46 @@
             </div>
             ${data.message ? `<span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold">${data.message}</span>` : ''}
           </div>
+
+          ${det.dish_name ? `
+          <div class="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 block">
+                👁️‍🗨️ Videonun Ses & Görüntüsünden Tespit Edilen Yemek (Tüm Ajanlara Otomatik Uygulandı):
+              </span>
+              <div class="text-base font-extrabold text-white">🍽️ ${det.dish_name}</div>
+              <div class="text-xs text-slate-300"><strong>Malzemeler:</strong> ${det.ingredients || ''}</div>
+              <div class="text-xs text-amber-300"><strong>Gastrobiyolog Püf Noktası:</strong> ${det.key_secret || ''}</div>
+            </div>
+            <button onclick="switchTab('tab-quick')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">
+              ⚡ Hazırlanan Başlık & Senaryoyu Gör &rarr;
+            </button>
+          </div>
+          ` : ''}
+
+          ${frames.length ? `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-300">📸 Videodan Çıkarılan Gerçek Yemek Kareleri (Tıkladığınız Kare Kapak Fotoğrafı Olur):</span>
+              <button onclick="switchTab('tab-agent4')" class="text-xs text-emerald-400 hover:underline font-bold">🎨 Kapak Stüdyosunda Gör &rarr;</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+              ${frames.map(f => `
+                <div onclick="setThumbnailFromVideoFrame('${f.url}', true)" class="group cursor-pointer rounded-xl overflow-hidden border border-slate-700 hover:border-amber-400 bg-slate-950 transition">
+                  <img src="${f.url}?t=${Date.now()}" alt="${f.label}" class="w-full h-24 object-cover group-hover:scale-105 transition" />
+                  <div class="p-1.5 text-[10px] text-slate-300 truncate text-center font-semibold group-hover:text-amber-300">
+                    ${f.label}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          ` : ''}
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             ${data.clips.map((c, i) => `
               <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
-                <div class=" truncate">
+                <div class="truncate">
                   <span class="text-xs font-bold text-amber-400">#${i + 1}</span>
                   <span class="text-xs text-white font-semibold ml-1">${c.name}</span>
                   <div class="text-[11px] text-slate-400">${c.width}x${c.height} · ${c.has_audio ? '🎙️ Ses Var' : '🔇 Sessiz'}</div>

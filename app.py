@@ -60,6 +60,8 @@ class SeoRequest(BaseModel):
     dish_name: str
     video_type: str = "Uzun Video"
     current_title: Optional[str] = ""
+    ingredients: Optional[str] = ""
+    key_secret: Optional[str] = ""
 
 
 class ThumbnailRequest(BaseModel):
@@ -107,6 +109,7 @@ async def get_dashboard():
         "rescue_videos": RESCUE_VIDEOS,
         "sprint_plan": SPRINT_PLAN_1000_SUBS,
         "agent_status": orchestrator.get_status(),
+        "active_video_project": video_agent.get_latest_uploaded_or_processed_project(),
     }
 
 
@@ -140,6 +143,8 @@ async def run_seo(req: SeoRequest):
         dish_name=req.dish_name,
         video_type=req.video_type,
         current_title=req.current_title or "",
+        ingredients=req.ingredients or "",
+        key_secret=req.key_secret or "",
     )
 
 
@@ -173,6 +178,8 @@ async def run_full_package(req: FullPipelineRequest):
     seo_res = orchestrator.run_seo_agent(
         dish_name=req.dish_name,
         video_type="Uzun Video + Shorts",
+        ingredients=req.ingredients or "",
+        key_secret=req.key_secret or "",
     )
     thumb_res = orchestrator.run_thumbnail_agent(
         dish_name=req.dish_name,
@@ -198,16 +205,16 @@ async def create_demo_clips():
 
 @app.post("/api/video/scan-folder")
 async def scan_video_folder(req: VideoScanRequest):
-    return video_agent.scan_folder(req.folder_path)
+    return video_agent.scan_folder(req.folder_path, orchestrator.api_key)
 
 
 @app.post("/api/video/upload-clips")
 async def upload_video_clips(
-    dish_name: str = Form("Yeni Yemek Tarifi"),
+    dish_name: str = Form(""),
     files: List[UploadFile] = File(...)
 ):
-    """Tarayıcıdan seçilen/sürüklenen parça parça ham videoları sunucuya kaydeder ve klasörü tarar."""
-    slug = slugify_tr(dish_name)
+    """Tarayıcıdan seçilen/sürüklenen parça parça ham videoları sunucuya kaydeder, kare/ses analiziyle yemeği tespit eder."""
+    slug = slugify_tr(dish_name or "yuklenen_yemek")
     batch_folder = UPLOADS_DIR / f"{slug}_{int(time.time())}"
     batch_folder.mkdir(parents=True, exist_ok=True)
 
@@ -217,8 +224,11 @@ async def upload_video_clips(
         with open(dest, "wb") as out_f:
             shutil.copyfileobj(up.file, out_f)
 
-    scan = video_agent.scan_folder(str(batch_folder))
-    scan["message"] = f"{len(files)} adet ham video parçası yüklendi ve sıralandı."
+    scan = video_agent.scan_folder(str(batch_folder), orchestrator.api_key)
+    if dish_name and dish_name.strip() and "enginar" not in dish_name.lower():
+        if scan.get("detected_recipe"):
+            scan["detected_recipe"]["dish_name"] = dish_name.strip()
+    scan["message"] = f"{len(files)} adet ham video parçası yüklendi, kareleri çıkarıldı ve tüm ajanlarla senkronize edildi."
     return scan
 
 
