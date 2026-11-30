@@ -137,6 +137,9 @@
       <button onclick="switchTab('tab-agent4')" id="btn-tab-agent4" class="tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/70 transition flex items-center justify-center gap-2">
         🎨 4. Kapak (Thumbnail) Stüdyosu
       </button>
+      <button onclick="switchTab('tab-agent6')" id="btn-tab-agent6" class="tab-btn flex-1 min-w-[180px] py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 transition flex items-center justify-center gap-2">
+        ✂️ 6. Otomatik Video Montaj & Ses
+      </button>
       <button onclick="switchTab('tab-agent5')" id="btn-tab-agent5" class="tab-btn flex-1 min-w-[160px] py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/70 transition flex items-center justify-center gap-2">
         📅 5. 1000 Abone Takvim Ajanı
       </button>
@@ -394,6 +397,116 @@
         </p>
 
         <div id="plannerResult" class="space-y-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SEKME 6: OTOMATİK VİDEO MONTAJ, TELEFON SESİ TEMİZLEME & SHORTS     -->
+    <!-- =================================================================== -->
+    <section id="tab-agent6" class="tab-panel hidden space-y-6">
+      <div class="glass rounded-2xl p-6 border border-emerald-500/40">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">6. Uzman Ajan · FFmpeg v9 + Ses Mühendisliği Motoru</span>
+            <h2 class="text-xl font-bold text-white mt-0.5">✂️ Parçalı Ham Videoları Otomatik Birleştir, Telefon Sesini Temizle & Shorts Çıkar</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Bekleyen ham yemek çekimlerini hiç montaj programı açmadan yayına hazırlar:
+              <strong>1)</strong> Telefon mikrofonundaki mutfak/aspiratör uğultusunu siler ve sesi eşitler,
+              <strong>2)</strong> Konuşma öncesi/sonrası boşlukları otomatik keser,
+              <strong>3)</strong> Parçaları sırayla birleştirip hem <strong>16:9 Ana YouTube Videosu</strong> hem de <strong>9:16 Dikey Shorts</strong> üretir!
+            </p>
+          </div>
+          <button onclick="createDemoRawClips()" id="btnDemoClips" class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition">
+            🧪 3 Parçalı Örnek Ham Çekim Oluştur & Hemen Test Et
+          </button>
+        </div>
+
+        <!-- ADIM 1: VİDEO PARÇALARINI SEÇ VEYA KLASÖR YOLU GİR -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-extrabold text-amber-300">📂 Yöntem A: Bilgisayardaki Ham Video Klasör Yolunu Yapıştır</h3>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Yemeğin Adı (Çıktı Dosyaları ve SEO İçin)</label>
+              <input id="videoDishName" type="text" value="Zeytinyağlı Çanak Enginar Tarifi" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Ham Parçaların Bulunduğu Klasör Yolu</label>
+              <div class="flex gap-2">
+                <input id="videoFolderPath" type="text" placeholder="Örn: C:\Users\ozkan.yakut\Videos\EnginarCekimi" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white font-mono" />
+                <button onclick="scanVideoFolder()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-emerald-300 whitespace-nowrap">
+                  🔍 Klasörü Tara
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-800">
+              <h3 class="text-sm font-extrabold text-purple-300 mb-2">📤 Yöntem B: Veya Parça Videoları Buradan Seç / Sürükle</h3>
+              <input id="multiVideoFiles" type="file" multiple accept="video/*" onchange="uploadSelectedVideoClips(event)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-purple-500 file:text-slate-950 hover:file:bg-purple-400" />
+              <p class="text-[11px] text-slate-400 mt-1.5">
+                Telefonla çekilmiş birden fazla <code>.mp4</code> veya <code>.mov</code> dosyasını aynı anda seçebilirsiniz.
+              </p>
+            </div>
+          </div>
+
+          <!-- ADIM 2: SES & KURGU AYARLARI -->
+          <div class="lg:col-span-6 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <h3 class="text-sm font-extrabold text-emerald-300">🎛️ Telefon Mikrofonu Ses İyileştirme & Otomatik Kesim Ayarları</h3>
+
+              <label class="flex items-start gap-2.5 text-xs text-slate-200 cursor-pointer bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                <input id="chkCleanMic" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded text-emerald-500 bg-slate-950 border-slate-700" />
+                <div>
+                  <span class="font-bold text-emerald-300 block">🎙️ Telefon Mikrofonu Gürültü Temizliği & Ses Eşitleme (Önerilen)</span>
+                  <span class="text-slate-400">Mutfak/aspiratör uğultusunu (80Hz altı) siler, FFT gürültü filtresi uygular, konuşmayı öne çıkarır ve tüm parçaları YouTube -14 LUFS ses seviyesine eşitler.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 text-xs text-slate-200 cursor-pointer bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                <input id="chkTrimSilence" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded text-emerald-500 bg-slate-950 border-slate-700" />
+                <div>
+                  <span class="font-bold text-amber-300 block">✂️ Konuşma Öncesi/Sonrası Boşlukları Otomatik Kes (Auto-Silence Cut)</span>
+                  <span class="text-slate-400">Telefonu açıp kapatırken oluşan boşlukları ve 0.65 saniyeden uzun sessiz duraksamaları otomatik keser.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 text-xs text-slate-200 cursor-pointer bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                <input id="chkGenShorts" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded text-emerald-500 bg-slate-950 border-slate-700" />
+                <div>
+                  <span class="font-bold text-purple-300 block">📱 Aynı Anda 9:16 Dikey YouTube Shorts Videosu da Üret</span>
+                  <span class="text-slate-400">Ana videonun merkezini (tezgah/tencere odağını) 9:16 dikey kırparak 55 saniyelik hazır Shorts dosyası oluşturur.</span>
+                </div>
+              </label>
+
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-400 mb-1">Video Akış Hızı</label>
+                  <select id="selVideoSpeed" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                    <option value="1.0">1.0x (Doğal Konuşma Hızı)</option>
+                    <option value="1.08">1.08x (Hafif Dinamik YouTube Temposu)</option>
+                    <option value="1.15">1.15x (Hızlı & Akıcı Tarif Temposu)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-400 mb-1">Çıktı Çözünürlüğü</label>
+                  <select id="selVideoRes" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                    <option value="1280x720">1280x720 (HD - Çok Hızlı Render)</option>
+                    <option value="1920x1080">1920x1080 (Full HD 1080p)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="runAutoVideoMontage()" id="btnRunMontage" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-400 via-teal-500 to-emerald-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+              🎬 Parçaları Birleştir, Sesi Temizle & Videoları Üret
+            </button>
+          </div>
+        </div>
+
+        <!-- TARANAN PARÇA LİSTESİ -->
+        <div id="scannedClipsBox" class="mt-5"></div>
+
+        <!-- MONTAJ SONUÇLARI & VİDEO OYNATICILAR -->
+        <div id="montageResultBox" class="mt-6"></div>
       </div>
     </section>
 
@@ -1034,6 +1147,213 @@
                 <p class="text-xs text-slate-300">${w.details}</p>
               </div>
             `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // AJAN 6: OTOMATİK VİDEO MONTAJ, SES TEMİZLEME & SHORTS FABRİKASI
+    // -----------------------------------------------------------------------
+    function renderScannedClips(data) {
+      const box = document.getElementById('scannedClipsBox');
+      if (!data.ok) {
+        box.innerHTML = `<div class="p-4 rounded-xl bg-rose-950/50 border border-rose-500/40 text-xs text-rose-200">⚠️ ${data.error}</div>`;
+        return;
+      }
+      if (data.folder) {
+        document.getElementById('videoFolderPath').value = data.folder;
+      }
+      box.innerHTML = `
+        <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold text-emerald-400">✅ Klasör Tarandı: ${data.clip_count} Video Parçası Bulundu</span>
+              <span class="text-xs text-slate-400 ml-2">(Toplam Ham Süre: ${data.total_duration_sec} sn · ${data.total_size_mb} MB)</span>
+            </div>
+            ${data.message ? `<span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold">${data.message}</span>` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${data.clips.map((c, i) => `
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-2">
+                <div class=" truncate">
+                  <span class="text-xs font-bold text-amber-400">#${i + 1}</span>
+                  <span class="text-xs text-white font-semibold ml-1">${c.name}</span>
+                  <div class="text-[11px] text-slate-400">${c.width}x${c.height} · ${c.has_audio ? '🎙️ Ses Var' : '🔇 Sessiz'}</div>
+                </div>
+                <span class="px-2 py-1 rounded bg-slate-800 text-xs font-bold text-emerald-300 whitespace-nowrap">${c.duration_sec} sn</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    async function createDemoRawClips() {
+      const btn = document.getElementById('btnDemoClips');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Örnek Ham Parçalar Üretiliyor...';
+      try {
+        const res = await fetch('/api/video/demo-clips', { method: 'POST' });
+        const data = await res.json();
+        renderScannedClips(data);
+        await runAutoVideoMontage();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🧪 3 Parçalı Örnek Ham Çekim Oluştur & Hemen Test Et';
+      }
+    }
+
+    async function scanVideoFolder() {
+      const folder = document.getElementById('videoFolderPath').value.trim();
+      if (!folder) {
+        alert('Lütfen bilgisayardaki video klasörünün yolunu yazın veya örnek çekim butonuna tıklayın.');
+        return;
+      }
+      const res = await fetch('/api/video/scan-folder', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({folder_path: folder})
+      });
+      const data = await res.json();
+      renderScannedClips(data);
+    }
+
+    async function uploadSelectedVideoClips(event) {
+      const files = event.target.files;
+      if (!files || !files.length) return;
+      const formData = new FormData();
+      formData.append('dish_name', document.getElementById('videoDishName').value || 'Yemek Tarifi');
+      for (let i = 0; i < files.length; i++) {
+        formData.append('files', files[i]);
+      }
+      const box = document.getElementById('scannedClipsBox');
+      box.innerHTML = `<div class="p-4 rounded-xl bg-slate-900 text-xs text-amber-300">⏳ ${files.length} video parçası yükleniyor ve analiz ediliyor...</div>`;
+      const res = await fetch('/api/video/upload-clips', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      renderScannedClips(data);
+    }
+
+    async function runAutoVideoMontage() {
+      const folder = document.getElementById('videoFolderPath').value.trim();
+      if (!folder) {
+        await createDemoRawClips();
+        return;
+      }
+      const btn = document.getElementById('btnRunMontage');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ FFmpeg Sesi Temizliyor, Boşlukları Kesiyor ve Videoları Birleştiriyor...';
+
+      const payload = {
+        dish_name: document.getElementById('videoDishName').value || 'Zeytinyağlı Çanak Enginar Tarifi',
+        folder_path: folder,
+        clean_mic_noise: document.getElementById('chkCleanMic').checked,
+        trim_silence: document.getElementById('chkTrimSilence').checked,
+        speed_factor: parseFloat(document.getElementById('selVideoSpeed').value || '1.0'),
+        generate_shorts: document.getElementById('chkGenShorts').checked,
+        target_resolution: document.getElementById('selVideoRes').value || '1280x720'
+      };
+
+      try {
+        const res = await fetch('/api/video/auto-montage', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        renderMontageResult(data);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '🎬 Parçaları Birleştir, Sesi Temizle & Videoları Üret';
+      }
+    }
+
+    function renderMontageResult(data) {
+      const box = document.getElementById('montageResultBox');
+      if (!data.ok) {
+        box.innerHTML = `<div class="p-4 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200">⚠️ ${data.error}</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="glass rounded-2xl p-6 border-2 border-emerald-500/40 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">
+                ✅ Otomatik Montaj Tamamlandı (${data.elapsed_processing_sec} saniyede işlendi)
+              </span>
+              <h3 class="text-lg font-extrabold text-white mt-2">${data.dish_name} — Yayına Hazır Video Çıktıları</h3>
+              <p class="text-xs text-slate-300">
+                📂 Bilgisayardaki Çıktı Klasörü: <code class="text-amber-300 bg-slate-900 px-2 py-0.5 rounded">${data.output_folder}</code>
+              </p>
+            </div>
+            <div class="flex gap-3">
+              <div class="bg-slate-900/90 px-4 py-2.5 rounded-xl border border-slate-800 text-center">
+                <span class="text-[11px] text-slate-400 block">Ham Süre</span>
+                <span class="text-base font-extrabold text-slate-200">${data.before_total_sec} sn</span>
+              </div>
+              <div class="bg-emerald-950/50 px-4 py-2.5 rounded-xl border border-emerald-500/30 text-center">
+                <span class="text-[11px] text-emerald-300 block">Kesilen Boşluk</span>
+                <span class="text-base font-extrabold text-emerald-400">-${data.saved_silence_sec} sn</span>
+              </div>
+              <div class="bg-amber-950/50 px-4 py-2.5 rounded-xl border border-amber-500/30 text-center">
+                <span class="text-[11px] text-amber-300 block">Net Final Süre</span>
+                <span class="text-base font-extrabold text-amber-400">${data.after_total_sec} sn</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- UYGULANAN SES FİLTRELERİ & PARÇA RAPORU -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-2">
+              <span class="text-xs font-extrabold text-emerald-400 block">🎙️ Telefon Mikrofonuna Uygulanan Ses Mühendisliği:</span>
+              <ul class="text-xs text-slate-200 space-y-1">
+                ${data.audio_enhancements_applied.map(a => `<li>✅ ${a}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-1.5">
+              <span class="text-xs font-extrabold text-amber-400 block">✂️ Parça Bazlı Boşluk Kesim Raporu:</span>
+              ${data.clip_reports.map(r => `
+                <div class="flex items-center justify-between text-xs text-slate-300 border-b border-slate-800/80 pb-1">
+                  <span>#${r.index} ${r.original_name}</span>
+                  <span>${r.before_sec} sn &rarr; <strong class="text-emerald-400">${r.after_sec} sn</strong> (-${r.trimmed_silence_sec} sn boşluk silindi)</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- VİDEO OYNATICILAR: 16:9 ANA VİDEO VE 9:16 DİKEY SHORTS -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-4 border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-extrabold text-amber-400 uppercase">📺 1. Ana YouTube Videosu (16:9 Yatay)</span>
+                  <div class="text-xs text-slate-400">${data.main_video.filename} · ${data.main_video.resolution} · ${data.main_video.duration_sec} sn</div>
+                </div>
+                <a href="${data.main_video.url}" download="${data.main_video.filename}" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">
+                  📥 Ana Videoyu İndir (.mp4)
+                </a>
+              </div>
+              <video controls class="w-full rounded-xl bg-black max-h-[360px]" src="${data.main_video.url}?t=${Date.now()}"></video>
+            </div>
+
+            ${data.shorts_video ? `
+            <div class="lg:col-span-5 bg-slate-950 rounded-2xl p-4 border border-purple-500/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-extrabold text-purple-400 uppercase">📱 2. Otomatik Dikey Shorts (9:16)</span>
+                  <div class="text-xs text-slate-400">${data.shorts_video.filename} · ${data.shorts_video.resolution} · ${data.shorts_video.duration_sec} sn</div>
+                </div>
+                <a href="${data.shorts_video.url}" download="${data.shorts_video.filename}" class="px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-slate-950 text-xs font-extrabold">
+                  📥 Shorts İndir (.mp4)
+                </a>
+              </div>
+              <video controls class="w-48 mx-auto rounded-xl bg-black max-h-[340px]" src="${data.shorts_video.url}?t=${Date.now()}"></video>
+            </div>
+            ` : ''}
           </div>
         </div>
       `;
