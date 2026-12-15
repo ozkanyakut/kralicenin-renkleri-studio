@@ -680,14 +680,14 @@ EXISTING_VIDEO_UPGRADE_PACK: List[Dict[str, Any]] = [
 
 CHANNEL_CLEANUP_CHECKLIST: List[Dict[str, Any]] = [
     {
-        "area": "1. Kişisel Müzik Oynatma Listelerini Gizle (5 Liste)",
-        "priority": "Acil (5 Dakika)",
-        "action": "YouTube Studio > İçerik > Oynatma Listeleri bölümünden 'Mix (39)', 'Keyifli Türkçe (9)', 'romantik (6)', 'Yabancı Bam Telime Dokunanlar (3)' ve 'Enerjik (2)' listelerinin görünürlüğünü 'Gizli (Private)' yapın. Şu an kanal ana sayfasında yemek tariflerinin yanında duruyorlar."
+        "area": "1. Sadece 4 Kişisel Müzik Listesini Gizle ('Mix' Listesine Dokunma!)",
+        "priority": "Acil (3 Dakika)",
+        "action": "YouTube Studio > İçerik > Oynatma Listeleri bölümünden sadece 'Keyifli Türkçe (9)', 'romantik (6)', 'Yabancı Bam Telime Dokunanlar (3)' ve 'Enerjik (2)' listelerini 'Gizli (Private)' yapın. NOT: 'Mix (39)' listesinin tamamı sizin kendi yemek videolarınız! Onu gizlemeyin, sadece adını 'Kraliçenin Renkleri — Tüm Yemek Tariflerim' olarak değiştirin."
     },
     {
-        "area": "2. 1 Videoluk Yemek Listelerini 6 Ana Kategoride Topla",
+        "area": "2. 'Mix' Listesinin Adını Değiştir & 1 Videoluk Listeleri Topla",
         "priority": "Yüksek Etki (10 Dakika)",
-        "action": "27 dağınık liste yerine 'Sütlü Tatlılar (1)', 'Kekler (1)', 'Helvalar (1)' listelerini 'Tatlılar' altında; 'Börekler (1)' listesini 'Hamur İşleri' altında; 'Pirinç Pilavları (2)' listesini 'Pilavlar & Pirinç Rehberi' altında birleştirin."
+        "action": "39 kendi yemek videonuzun olduğu 'Mix' listesini 'Tüm Yemek Tariflerim (Mutfak Arşivi)' yapın. Ayrıca 'Sütlü Tatlılar (1)', 'Kekler (1)', 'Helvalar (1)' listelerini 'Tatlılar' altında; 'Börekler (1)' listesini 'Hamur İşleri' altında; 'Pirinç Pilavları (2)' listesini 'Pilavlar & Pirinç Rehberi' altında birleştirin."
     },
     {
         "area": "3. Kanal Banner & Profil Fotoğrafı Kırpılmasını Düzelt",
@@ -723,7 +723,7 @@ SPRINT_PLAN_1000_SUBS: List[Dict[str, Any]] = [
         "day": "3. Gün (10 dk)",
         "title": "Kişisel Müzik Listelerini Gizle & Yemek Shorts Başlıklarını Kurtar",
         "category": "Kanal Temizliği",
-        "description": "Mix/romantik/Keyifli Türkçe müzik listelerini Gizli yapın; #etiket başlıklı 3 yemek Shorts'una tarif adını yazıp 'İlgili Video' bağlantısı ekleyin.",
+        "description": "4 kişisel müzik listesini (Keyifli Türkçe, romantik, Yabancı, Enerjik) Gizli yapın; 39 yemek videonuzun olduğu 'Mix' listesinin adını 'Tüm Yemek Tariflerim' yapın ve #etiket başlıklı 3 yemek Shorts'unu güncelleyin.",
         "impact": "+15-20 Organik Abone"
     },
     {
