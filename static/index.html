@@ -657,12 +657,12 @@
       const sub = recipe.sub_text || 'LÜBNAN USULÜ TAM ÖLÇÜ';
 
       document.getElementById('quickDish').value = dish;
-      if (ing) document.getElementById('quickIng').value = ing;
-      if (secret) document.getElementById('quickSecret').value = secret;
+      document.getElementById('quickIng').value = ing;
+      document.getElementById('quickSecret').value = secret;
 
       document.getElementById('scriptDish').value = dish;
-      if (ing) document.getElementById('scriptIng').value = ing;
-      if (secret) document.getElementById('scriptSecret').value = secret;
+      document.getElementById('scriptIng').value = ing;
+      document.getElementById('scriptSecret').value = secret;
 
       document.getElementById('seoDish').value = dish;
       document.getElementById('videoDishName').value = dish;
@@ -896,8 +896,25 @@
       const seo = data.seo;
       const th = data.thumbnail;
 
+      // Eğer Ekip Tutarlılık Denetçisi eski tarifin malzemelerini temizlediyse kutucukları da senkronize et
+      if (sc.resolved_ingredients) {
+        document.getElementById('quickIng').value = sc.resolved_ingredients;
+        document.getElementById('scriptIng').value = sc.resolved_ingredients;
+      }
+      if (sc.resolved_secret) {
+        document.getElementById('quickSecret').value = sc.resolved_secret;
+        document.getElementById('scriptSecret').value = sc.resolved_secret;
+      }
+
+      const noticeBanner = sc.consistency_notice ? `
+        <div class="lg:col-span-12 p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-xs text-emerald-200 font-semibold">
+          ${sc.consistency_notice}
+        </div>
+      ` : '';
+
       const container = document.getElementById('fullPackageResult');
       container.innerHTML = `
+        ${noticeBanner}
         <!-- SOL SÜTUN: SEO BAŞLIKLAR & SENARYO AKIŞI -->
         <div class="lg:col-span-7 space-y-5">
           <!-- SEO BAŞLIKLAR -->
@@ -1000,6 +1017,8 @@
     // -----------------------------------------------------------------------
     // AJAN 1: TREND & FIRSAT AJANI
     // -----------------------------------------------------------------------
+    let trendOpportunitiesStore = [];
+
     async function runTrendAgent() {
       const focus = document.getElementById('trendFocus').value;
       const res = await fetch('/api/agents/trend', {
@@ -1008,13 +1027,14 @@
         body: JSON.stringify({season_or_focus: focus})
       });
       const data = await res.json();
+      trendOpportunitiesStore = data.opportunities || [];
       const container = document.getElementById('trendResult');
       container.innerHTML = `
         <div class="bg-emerald-950/30 border border-emerald-500/30 rounded-xl p-4 text-xs sm:text-sm text-emerald-200">
           🧭 <strong>Strateji Özeti:</strong> ${data.strategy_summary}
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${data.opportunities.map((op, i) => `
+          ${trendOpportunitiesStore.map((op, i) => `
             <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-3">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
@@ -1023,6 +1043,7 @@
                 </div>
                 <h4 class="text-base font-extrabold text-white">${op.title}</h4>
                 <p class="text-xs text-slate-300"><strong>Neden Tutar?</strong> ${op.why_it_works}</p>
+                ${op.suggested_ingredients ? `<p class="text-xs text-emerald-200/90"><strong>🥕 Malzemeler:</strong> ${op.suggested_ingredients}</p>` : ''}
                 <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 text-xs text-purple-200">
                   🔬 <strong>Gastrobiyolog Açısı:</strong> ${op.gastrobiologist_angle}
                 </div>
@@ -1030,7 +1051,7 @@
               </div>
               <div class="pt-2 border-t border-slate-800 flex items-center justify-between">
                 <span class="text-[11px] text-slate-400">🔗 Bağlanacak Video: ${op.related_past_video}</span>
-                <button onclick="useOpportunityInStudio('${op.title.replace(/'/g, "\\'")}', '${op.gastrobiologist_angle.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">
+                <button onclick="useOpportunityInStudio(${i})" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">
                   Senaryosunu Hazırla &rarr;
                 </button>
               </div>
@@ -1040,9 +1061,19 @@
       `;
     }
 
-    function useOpportunityInStudio(title, angle) {
-      document.getElementById('quickDish').value = title;
-      document.getElementById('quickSecret').value = angle;
+    function useOpportunityInStudio(idx) {
+      const op = trendOpportunitiesStore[idx];
+      if (!op) return;
+      syncAllAgentsToRecipe({
+        dish_name: op.title,
+        ingredients: op.suggested_ingredients || '',
+        key_secret: op.gastrobiologist_angle || '',
+        badge_text: op.badge_text || 'GASTROBİYOLOG SIRRI!',
+        sub_text: '🔬 TAM ÖLÇÜ & BİLİMSEL PÜF NOKTASI'
+      });
+      // Eski klibin fotoğrafını bu yeni tarifte bırakma; varsayılan temiz şablona geç
+      uploadedBgImage = null;
+      drawThumbnailCanvas();
       switchTab('tab-quick');
       runFullPackage();
     }
@@ -1062,8 +1093,17 @@
         })
       });
       const sc = await res.json();
+      if (sc.resolved_ingredients) {
+        document.getElementById('scriptIng').value = sc.resolved_ingredients;
+        document.getElementById('quickIng').value = sc.resolved_ingredients;
+      }
+      if (sc.resolved_secret) {
+        document.getElementById('scriptSecret').value = sc.resolved_secret;
+        document.getElementById('quickSecret').value = sc.resolved_secret;
+      }
       document.getElementById('scriptResult').innerHTML = `
         <div class="space-y-4">
+          ${sc.consistency_notice ? `<div class="p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-xs text-emerald-200 font-semibold">${sc.consistency_notice}</div>` : ''}
           <div class="bg-purple-950/40 border border-purple-500/30 rounded-xl p-4">
             <span class="text-xs font-bold uppercase text-purple-300 block mb-1">⚡ İlk 15 Saniye Kancası:</span>
             <p class="text-sm text-white italic">${sc.hook_first_15s}</p>
