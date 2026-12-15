@@ -81,26 +81,26 @@
         <div>
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-400">🎯 1.000 Abone (Para Kazanma & Topluluk) Barajı</span>
-            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">Sadece 88 Abone Kaldı!</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300" id="statRemainingBadge">Sadece 86 Abone Kaldı!</span>
           </div>
           <div class="mt-3 flex items-baseline gap-3">
-            <span class="text-4xl font-extrabold text-white" id="statSubs">912</span>
-            <span class="text-sm text-slate-400">/ 1.000 Abone (%91.2 Tamamlandı)</span>
+            <span class="text-4xl font-extrabold text-white" id="statSubs">914</span>
+            <span class="text-sm text-slate-400" id="statSubsSub">/ 1.000 Abone (%91.4 Tamamlandı)</span>
           </div>
           <div class="w-full bg-slate-800 h-3.5 rounded-full mt-3 overflow-hidden p-0.5 border border-slate-700">
-            <div class="bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 h-full rounded-full transition-all duration-700" style="width: 91.2%"></div>
+            <div id="statSubsBar" class="bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-400 h-full rounded-full transition-all duration-700" style="width: 91.4%"></div>
           </div>
         </div>
         <p class="text-xs text-slate-300 mt-3 leading-relaxed">
-          💡 <strong>Teşhis:</strong> Kanalda <strong>90.000</strong> ve <strong>36.000</strong> izlenen iki dev Enginar videosu ile <strong>21.000</strong> izlenen Pilav videosu var. Bu videolardan çıkaracağımız 3 Shorts ve başlık kurtarma operasyonuyla 88 abone 1-2 haftada tamamlanır!
+          💡 <strong>Canlı Denetim (15 Ara 2026):</strong> Hiç video atılmadan son 15 günde <strong>+1.417 organik arama izlenmesi</strong> geldi! <strong>3. Sekmedeki</strong> hazır kopyala-yapıştır yenileme paketiyle mevcut 10 video + 3 Shorts'u güncelleyerek kalan <strong>86 aboneyi</strong> hızla kapatabilirsiniz.
         </p>
       </div>
 
       <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
           <span class="text-xs text-slate-400">Toplam Görüntüleme</span>
-          <div class="text-2xl font-extrabold text-emerald-400 mt-2" id="statViews">226.475</div>
-          <span class="text-[11px] text-slate-400 mt-1">Organik Arama Gücü Yüksek</span>
+          <div class="text-2xl font-extrabold text-emerald-400 mt-2" id="statViews">227.892</div>
+          <span class="text-[11px] text-emerald-300 mt-1">+1.417 (Son 15 gün)</span>
         </div>
         <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
           <span class="text-xs text-slate-400">Toplam Video</span>
@@ -109,13 +109,13 @@
         </div>
         <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
           <span class="text-xs text-slate-400">Rekor Video</span>
-          <div class="text-2xl font-extrabold text-amber-400 mt-2">90.400+</div>
+          <div class="text-2xl font-extrabold text-amber-400 mt-2">90.805</div>
           <span class="text-[11px] text-slate-400 mt-1">Büyük Enginar Ayıklama</span>
         </div>
         <div class="glass-card rounded-2xl p-4 flex flex-col justify-between">
-          <span class="text-xs text-slate-400">Süper Güç (Kimlik)</span>
-          <div class="text-lg font-extrabold text-purple-300 mt-2">🔬 Gastrobiyolog</div>
-          <span class="text-[11px] text-slate-400 mt-1">+ Kedi Mülayim (Müloş)</span>
+          <span class="text-xs text-slate-400">Oynatma Listesi</span>
+          <div class="text-lg font-extrabold text-rose-300 mt-2">27 Liste</div>
+          <span class="text-[11px] text-slate-400 mt-1">5 Müzik Listesi Gizlenmeli</span>
         </div>
       </div>
     </section>
@@ -276,9 +276,41 @@
     <!-- SEKME 3: YOUTUBE SEO & ESKİ VİDEO KURTARMA AJANI                     -->
     <!-- =================================================================== -->
     <section id="tab-agent3" class="tab-panel hidden space-y-6">
+      <!-- KANAL VİTRİNİ & OYNATMA LİSTESİ TEMİZLİK KONTROL LİSTESİ -->
+      <div class="glass rounded-2xl p-6 border border-cyan-500/30">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Adım 1 · Kanal Vitrini Temizliği</span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">🧹 27 Oynatma Listesi, Banner & Vitrin Düzenleme Kontrol Listesi</h2>
+          </div>
+          <a href="https://studio.youtube.com/" target="_blank" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-extrabold transition">
+            🔗 YouTube Studio'yu Aç &rarr;
+          </a>
+        </div>
+        <div id="channelCleanupList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- MEVCUT 10 UZUN VİDEO + 3 SHORTS KOPYALA-YAPIŞTIR YENİLEME PAKETİ -->
+      <div class="glass rounded-2xl p-6 border border-amber-500/40">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Adım 2 · Yeni Çekim Yapmadan Hızlı Büyüme</span>
+            <h3 class="text-xl font-extrabold text-white">🛠️ Mevcut 10 Uzun Video + 3 Yemek Shorts Yenileme Paketi (Kopyala-Yapıştır)</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+            Gerçek YouTube Linkleri + 1 Tıkla Yeni 1280x720 Kapak!
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 mb-5">
+          Her karttaki <strong>"🔗 YouTube Studio'da Düzenle"</strong> butonuna tıklayıp yeni başlığı, gerçek kanal içi linkli açıklamayı ve sabit yorumu tek tıkla kopyalayıp yapıştırabilirsiniz. <strong>"🎨 Yeni 1280x720 Kapağı Oluştur"</strong> butonu ise o videonun kendi yemek fotoğrafını doğrudan Kapak Stüdyosuna yükler!
+        </p>
+        <div id="rescueVideosList" class="space-y-5"></div>
+      </div>
+
+      <!-- YENİ VİDEOLAR İÇİN TEKİL SEO ÜRETİCİ -->
       <div class="glass rounded-2xl p-6">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">3. Uzman Ajan</span>
-        <h2 class="text-xl font-bold text-white mt-0.5">🚀 YouTube SEO (Başlık, Açıklama, Etiket) Üretici</h2>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">3. Uzman Ajan · Yeni Tarif SEO Aracı</span>
+        <h2 class="text-xl font-bold text-white mt-0.5">🚀 Yeni Video İçin YouTube SEO (Başlık, Açıklama, Etiket) Üretici</h2>
         <p class="text-xs sm:text-sm text-slate-400 mb-4">
           Yüksek Tıklama Oranlı (CTR) 5 başlık alternatifi, kopyala-yapıştır YouTube açıklaması, bölüm zaman damgaları (Chapters) ve sabit yorum hazırlar.
         </p>
@@ -301,21 +333,6 @@
         </button>
 
         <div id="seoResult" class="mt-6"></div>
-      </div>
-
-      <!-- ESKİ VİDEOLARI KURTARMA LİSTESİ -->
-      <div class="glass rounded-2xl p-6 border border-rose-500/30">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Acil SEO Operasyonu</span>
-            <h3 class="text-lg font-bold text-white">🛠️ Kanaldaki Mevcut Videolar İçin Başlık Kurtarma Listesi</h3>
-          </div>
-          <span class="text-xs px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 font-semibold">Yeni Video Çekmeden İzlenme Artırır</span>
-        </div>
-        <p class="text-xs text-slate-300 mb-4">
-          Kanaldaki bazı harika tariflerin ve Shorts videolarının başlığında sadece <code>#keşfet #yemektarifleri</code> yazıyor. YouTube Studio'dan bu başlıkları aşağıdaki önerilerle değiştirdiğinizde arama motoru videoları hemen indekslemeye başlar:
-        </p>
-        <div id="rescueVideosList" class="space-y-3"></div>
       </div>
     </section>
 
@@ -665,8 +682,20 @@
       const res = await fetch('/api/dashboard');
       dashboardData = await res.json();
       updateStatusBadge(dashboardData.agent_status);
+
+      if (dashboardData.channel) {
+        const ch = dashboardData.channel;
+        const pct = ((ch.subscribers / ch.target_subscribers) * 100).toFixed(1);
+        document.getElementById('statSubs').textContent = ch.subscribers;
+        document.getElementById('statSubsSub').textContent = `/ ${ch.target_subscribers.toLocaleString('tr-TR')} Abone (%${pct} Tamamlandı)`;
+        document.getElementById('statRemainingBadge').textContent = `Sadece ${ch.remaining_for_monetization_milestone} Abone Kaldı!`;
+        document.getElementById('statSubsBar').style.width = `${pct}%`;
+        document.getElementById('statViews').textContent = ch.total_views.toLocaleString('tr-TR');
+      }
+
       renderTopVideos(dashboardData.top_videos);
-      renderRescueVideos(dashboardData.rescue_videos);
+      renderChannelCleanup(dashboardData.channel_cleanup_checklist || []);
+      renderRescueVideos(dashboardData.existing_video_upgrade_pack || dashboardData.rescue_videos || []);
 
       // Eğer yüklenmiş gerçek video projesi varsa tüm ajanları o videonun yemeğine ve gerçek yemek karesine bağla!
       const activeProj = dashboardData.active_video_project;
@@ -707,28 +736,127 @@
       `).join('');
     }
 
+    let upgradePackStore = [];
+
+    function renderChannelCleanup(items) {
+      const box = document.getElementById('channelCleanupList');
+      if (!box) return;
+      box.innerHTML = items.map(c => `
+        <label class="glass-card rounded-xl p-4 flex items-start gap-3 cursor-pointer">
+          <input type="checkbox" class="mt-1 w-4 h-4 rounded text-cyan-500 bg-slate-900 border-slate-700" />
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-extrabold text-white">${c.area}</span>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[11px] font-bold">${c.priority}</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${c.action}</p>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function openUpgradedThumbnailForVideo(idx) {
+      const item = upgradePackStore[idx];
+      if (!item) return;
+      const tc = item.thumbnail_config || {};
+      document.getElementById('thumbDish').value = tc.dish_ribbon || item.recommended_title.slice(0, 28).toUpperCase();
+      document.getElementById('thumbBadge').value = tc.main_badge || 'TAM ÖLÇÜ SIRRI!';
+      document.getElementById('thumbSub').value = tc.sub_badge || '🔬 GASTROBİYOLOG TARİFİ';
+      if (tc.color_theme) {
+        document.getElementById('thumbTheme').value = tc.color_theme;
+      }
+      setThumbnailFromVideoFrame('/api/yt-thumb/' + item.video_id, true);
+    }
+
+    function copyPackField(idx, field, btnEl) {
+      const item = upgradePackStore[idx];
+      if (!item || !item[field]) return;
+      copyText(item[field], btnEl);
+    }
+
     function renderRescueVideos(list) {
+      upgradePackStore = list || [];
       const container = document.getElementById('rescueVideosList');
-      container.innerHTML = list.map(item => `
-        <div class="glass-card rounded-xl p-4 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-xs font-bold">${item.type} · ${item.current_views} izlenme</span>
-              <span class="text-xs text-slate-400 line-through">${item.current_title}</span>
+      container.innerHTML = upgradePackStore.map((item, idx) => `
+        <div class="glass-card rounded-2xl p-5 border border-slate-700/80 space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <!-- SOL: GERÇEK YOUTUBE KAPAĞI + STUDIO DÜZENLEME LİNKİ -->
+            <div class="lg:col-span-3 space-y-2.5">
+              <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-950 aspect-video">
+                <img src="/api/yt-thumb/${item.video_id}" alt="${item.current_title}" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-black/80 text-[11px] font-bold text-white">${item.duration}</span>
+                <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-amber-500 text-[10px] font-extrabold text-slate-950">${item.current_views} izlenme</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <a href="${item.studio_edit_url}" target="_blank" class="w-full py-2 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 text-xs font-extrabold text-center transition">
+                  🔗 YouTube Studio'da Düzenle &rarr;
+                </a>
+                <button onclick="openUpgradedThumbnailForVideo(${idx})" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 text-xs font-extrabold transition">
+                  🎨 Yeni 1280x720 Kapağı Oluştur
+                </button>
+              </div>
             </div>
-            <span class="text-xs font-bold text-emerald-400">${item.expected_lift}</span>
-          </div>
-          <p class="text-xs text-slate-400">⚠️ <strong>Sorun:</strong> ${item.issue}</p>
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 p-3 rounded-xl border border-emerald-500/30">
-            <div>
-              <span class="text-[11px] font-bold uppercase text-emerald-400 block">✅ Yeni SEO Başlığı (Kopyala & YouTube Studio'da Değiştir):</span>
-              <span class="text-sm font-bold text-white">${item.recommended_title}</span>
+
+            <!-- SAĞ: SORUNLAR + KOPYALA-YAPIŞTIR BAŞLIK / AÇIKLAMA / SABİT YORUM -->
+            <div class="lg:col-span-9 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold">${item.priority}</span>
+                <a href="${item.youtube_url}" target="_blank" class="text-xs text-slate-400 hover:text-amber-300 underline">Videoyu YouTube'da İzle (${item.video_id})</a>
+              </div>
+
+              <div class="text-xs text-slate-400">
+                <span class="font-bold text-rose-400">Eski Başlık:</span> <span class="line-through">${item.current_title}</span>
+              </div>
+
+              <ul class="text-xs text-rose-200/90 bg-rose-950/30 border border-rose-500/20 rounded-xl p-3 space-y-1 list-disc list-inside">
+                ${(item.issues || []).map(iss => `<li>${iss}</li>`).join('')}
+              </ul>
+
+              <!-- 1. YENİ BAŞLIK -->
+              <div class="bg-slate-900/90 p-3.5 rounded-xl border border-emerald-500/35 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex-1 min-w-[220px]">
+                  <span class="text-[11px] font-extrabold uppercase text-emerald-400 block">1. Yeni SEO Başlığı:</span>
+                  <span class="text-sm font-extrabold text-white">${item.recommended_title}</span>
+                </div>
+                <button onclick="copyPackField(${idx}, 'recommended_title', this)" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold whitespace-nowrap">
+                  📋 Başlığı Kopyala
+                </button>
+              </div>
+
+              <!-- 2. YENİ AÇIKLAMA (GERÇEK LİNKLİ + BÖLÜMLÜ) -->
+              <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold uppercase text-amber-400">2. Yeni Açıklama (Gerçek Kanal İçi Linkler + Zaman Damgaları + Etiketler):</span>
+                  <button onclick="copyPackField(${idx}, 'recommended_description', this)" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold whitespace-nowrap">
+                    📋 Açıklamayı Kopyala
+                  </button>
+                </div>
+                <textarea rows="5" readonly class="w-full p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 font-mono leading-relaxed">${item.recommended_description}</textarea>
+              </div>
+
+              <!-- 3. SABİT YORUM + BİTİŞ EKRANI -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div class="bg-slate-900/90 p-3.5 rounded-xl border border-purple-500/30 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold uppercase text-purple-300">3. Sabitlenecek Yorum (Pin):</span>
+                    <button onclick="copyPackField(${idx}, 'recommended_pinned_comment', this)" class="px-2.5 py-1 rounded-lg bg-purple-500/30 hover:bg-purple-500/50 text-purple-200 text-xs font-bold">
+                      📋 Kopyala
+                    </button>
+                  </div>
+                  <p class="text-xs text-slate-200 whitespace-pre-line leading-relaxed">${item.recommended_pinned_comment}</p>
+                </div>
+                <div class="bg-slate-900/90 p-3.5 rounded-xl border border-cyan-500/30 space-y-1.5 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase text-cyan-300 block mb-1">4. Bitiş Ekranı / İlgili Video Ayarı:</span>
+                    <p class="text-xs text-slate-200 leading-relaxed">${item.end_screen_tip}</p>
+                  </div>
+                  <div class="pt-2 border-t border-slate-800 text-[11px] text-amber-300">
+                    🎨 <strong>Yeni Kapak Yazısı:</strong> "${item.thumbnail_config?.main_badge || ''}" · "${item.thumbnail_config?.sub_badge || ''}"
+                  </div>
+                </div>
+              </div>
             </div>
-            <button onclick="copyText('${item.recommended_title.replace(/'/g, "\\'")}', this)" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold">
-              📋 Başlığı Kopyala
-            </button>
           </div>
-          <p class="text-xs text-amber-300">💡 <strong>Ek Aksiyon:</strong> ${item.recommended_hook}</p>
         </div>
       `).join('');
     }
@@ -1147,8 +1275,12 @@
 
     function downloadThumbnailPng() {
       const canvas = document.getElementById('thumbCanvas');
+      const slug = (document.getElementById('thumbDish').value || 'kralicenin-renkleri')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
       const link = document.createElement('a');
-      link.download = 'kralicenin-renkleri-thumbnail-1280x720.png';
+      link.download = `${slug || 'kralicenin-renkleri'}-kapak-1280x720.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
     }
@@ -1201,7 +1333,7 @@
       document.getElementById('plannerResult').innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-6 space-y-3">
-            <h3 class="text-base font-extrabold text-amber-300">🏁 912 &rarr; 1.000 Abone Hızlı Sprint Adımları (Kalan: 88 Abone)</h3>
+            <h3 class="text-base font-extrabold text-amber-300">🏁 ${data.current_subscribers} &rarr; ${data.target_subscribers.toLocaleString('tr-TR')} Abone Hızlı Sprint Adımları (Kalan: ${data.remaining_subscribers} Abone)</h3>
             ${data.sprint_milestones.map(m => `
               <label class="glass-card rounded-xl p-4 flex items-start gap-3 cursor-pointer">
                 <input type="checkbox" class="mt-1 w-4 h-4 rounded text-emerald-500 bg-slate-900 border-slate-700" />

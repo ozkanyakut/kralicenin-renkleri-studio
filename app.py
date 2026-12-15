@@ -3,24 +3,34 @@ Kraliçenin Renkleri (@kraliceninrenkleri) — AI YouTube Büyüme & Ajan Stüdy
 FastAPI Backend Sunucusu (6 Uzman Ajan: Trend, Senaryo, SEO, Thumbnail, Takvim + Otomatik Video Montaj & Ses Fabrikası)
 """
 
+import httpx
 import shutil
 import time
 from pathlib import Path
 from typing import List, Optional
-from fastapi import FastAPI, File, Form, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from channel_data import CHANNEL_PROFILE, TOP_VIDEOS, RESCUE_VIDEOS, SPRINT_PLAN_1000_SUBS
+from channel_data import (
+    CHANNEL_PROFILE,
+    TOP_VIDEOS,
+    RESCUE_VIDEOS,
+    EXISTING_VIDEO_UPGRADE_PACK,
+    CHANNEL_CLEANUP_CHECKLIST,
+    SPRINT_PLAN_1000_SUBS,
+)
 from agents import KraliceAgentOrchestrator
 from video_editor_agent import AutoVideoEditorAgent, OUTPUTS_DIR, UPLOADS_DIR, slugify_tr
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
+YT_THUMBS_DIR = OUTPUTS_DIR / "yt_thumbnails"
 STATIC_DIR.mkdir(exist_ok=True)
 OUTPUTS_DIR.mkdir(exist_ok=True)
+YT_THUMBS_DIR.mkdir(exist_ok=True)
 
 app = FastAPI(
     title="Kraliçenin Renkleri — AI YouTube Ajan Stüdyosu",
@@ -107,10 +117,39 @@ async def get_dashboard():
         "channel": CHANNEL_PROFILE,
         "top_videos": TOP_VIDEOS,
         "rescue_videos": RESCUE_VIDEOS,
+        "existing_video_upgrade_pack": EXISTING_VIDEO_UPGRADE_PACK,
+        "channel_cleanup_checklist": CHANNEL_CLEANUP_CHECKLIST,
         "sprint_plan": SPRINT_PLAN_1000_SUBS,
         "agent_status": orchestrator.get_status(),
         "active_video_project": video_agent.get_latest_uploaded_or_processed_project(),
     }
+
+
+@app.get("/api/yt-thumb/{video_id}")
+async def get_youtube_thumbnail(video_id: str):
+    """Mevcut YouTube videosunun gerçek karesini önbelleğe alıp CORS hatasız olarak Kapak Stüdyosuna sunar."""
+    safe_id = "".join(ch for ch in video_id if ch.isalnum() or ch in ("-", "_"))
+    if not safe_id:
+        raise HTTPException(status_code=400, detail="Geçersiz video ID")
+    cached = YT_THUMBS_DIR / f"{safe_id}.jpg"
+    if not cached.exists():
+        urls = [
+            f"https://i.ytimg.com/vi/{safe_id}/maxresdefault.jpg",
+            f"https://i.ytimg.com/vi/{safe_id}/sddefault.jpg",
+            f"https://i.ytimg.com/vi/{safe_id}/hqdefault.jpg",
+        ]
+        async with httpx.AsyncClient(timeout=12.0, follow_redirects=True) as client:
+            for u in urls:
+                try:
+                    resp = await client.get(u)
+                    if resp.status_code == 200 and len(resp.content) > 4000:
+                        cached.write_bytes(resp.content)
+                        break
+                except Exception:
+                    continue
+    if cached.exists():
+        return FileResponse(str(cached), media_type="image/jpeg")
+    raise HTTPException(status_code=404, detail="YouTube kapağı alınamadı")
 
 
 @app.post("/api/config/apikey")
