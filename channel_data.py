@@ -247,20 +247,23 @@ EXISTING_VIDEO_UPGRADE_PACK: List[Dict[str, Any]] = [
         ],
         "recommended_title": "Küçük Dolmalık Enginar Nasıl Temizlenir? (Kararmadan Buzluk & Kışlık Hazırlık Sırrı)",
         "recommended_description": (
-            "Küçük dolmalık enginar nasıl ayıklanır, kararmadan derin dondurucuya / kışa nasıl hazırlanır? "
-            "Mevsimi geçmeden enginarları sıfır ziyanla temizleme ve saklama püf noktaları bu videoda!\n\n"
+            "Küçük dolmalık enginar nasıl ayıklanır, kararmadan derin dondurucuya / kışa nasıl hazırlanır ve enginar yapraklarından şifalı enginar çayı nasıl yapılır? "
+            "Mevsimi geçmeden küçük enginarları sıfır ziyanla temizleme ve saklama püf noktaları bu videoda!\n\n"
+            "🔬 GASTROBİYOLOG NOTU: Enginar sebze midir yoksa meyve midir tartışması hep sürer ama aslında yenilebilir bir çiçek tomurcuğudur!\n\n"
             "🍽️ DİĞER ENGİNAR & KIŞLIK HAZIRLIK REHBERLERİM:\n"
             "👉 Büyük Dolmalık Enginar Nasıl Ayıklanır (90B+ İzlenme): https://youtu.be/StDXPcAQkF0\n"
             "👉 Ege / İzmir Usulü Enginar Dolma Tarifi: https://youtu.be/JjIP4pys9vw\n"
             "👉 Zeytinyağlı Çanak Enginar Tarifi: https://youtu.be/BhPhl8C2vlY\n"
+            "👉 Etli Enginar ve Kırmızı Biber Dolması: https://youtu.be/AE75VGBsyz0\n"
             "👉 Pırasa Ayıklama ve Derin Dondurucu Hazırlığı: https://youtu.be/YXLYIEwSBoU\n\n"
             "⏱️ VİDEO BÖLÜMLERİ:\n"
-            "00:00 Küçük Dolmalık Enginar Seçimi ve Malzemeler\n"
-            "03:00 Dış Yaprakların Temizlenmesi\n"
+            "00:00 Küçük Dolmalık Enginar Seçimi ve Ön Hazırlık\n"
+            "03:00 Dış Yaprakların Temizlenmesi (Enginar Çayı İçin Ayırma)\n"
             "08:30 İç Kısmın Oyulması ve Kararmayı Önleme\n"
             "14:30 Kışlık / Derin Dondurucu İçin Paketleme\n\n"
             "🔔 Kanalıma ÜCRETSİZ Abone Olun: https://www.youtube.com/@kraliceninrenkleri?sub_confirmation=1\n"
-            "#kışlıkhazırlık #küçükenginar #enginarnasıltemizlenir #buzlukhazırlığı #kraliceninrenkleri"
+            "📸 Instagram: https://www.instagram.com/kraliceninrenkleri\n\n"
+            "#kışlıkhazırlık #küçükenginar #enginarnasıltemizlenir #enginarçayı #buzlukhazırlığı #kraliceninrenkleri"
         ),
         "recommended_pinned_comment": (
             "❄️ Enginarları kışa bu yöntemle hazırlayanlar sonuçtan çok memnun kalıyor! "
